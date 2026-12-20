@@ -217,7 +217,7 @@ jobs:
     env:
       SDK_URL: https://downloads.openwrt.org/releases/${{ matrix.openwrt }}/targets/bcm27xx/bcm2712/openwrt-sdk-${{ matrix.openwrt }}-bcm27xx-bcm2712_gcc-${{ matrix.gcc }}_musl.Linux-x86_64.tar.zst
       SDK_SHA256: ${{ matrix.sdk_sha256 }}
-      PACKAGE_DIR: sdk/bin/packages/aarch64_cortex-a76/qmodem
+      QMODEM_ARTIFACT_DIR: sdk/bin/packages/aarch64_cortex-a76/qmodem
       PACKAGE_FORMAT: ${{ matrix.format }}
     steps:
       - name: Checkout fork
@@ -297,7 +297,7 @@ jobs:
             qmodem-voip qmodem-sipd luci-app-qmodem-voip luci-app-qmodem-sipd
           )
           for package in "${required_packages[@]}"; do
-            if ! compgen -G "$PACKAGE_DIR/${package}${separator}[0-9]*.$PACKAGE_FORMAT" >/dev/null; then
+            if ! compgen -G "$QMODEM_ARTIFACT_DIR/${package}${separator}[0-9]*.$PACKAGE_FORMAT" >/dev/null; then
               echo "missing required package: $package ($PACKAGE_FORMAT)" >&2
               exit 1
             fi
@@ -307,7 +307,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: QModem-rpi5-openwrt-${{ matrix.openwrt }}-${{ matrix.format }}
-          path: ${{ env.PACKAGE_DIR }}/*.${{ matrix.format }}
+          path: ${{ env.QMODEM_ARTIFACT_DIR }}/*.${{ matrix.format }}
           if-no-files-found: error
           retention-days: 7
 
