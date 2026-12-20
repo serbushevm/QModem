@@ -196,6 +196,7 @@ jobs:
   job_build_qmodem:
     name: Build Raspberry Pi 5 (OpenWrt ${{ matrix.openwrt }}, ${{ matrix.format }})
     needs: [job_prepare]
+    if: ${{ !cancelled() && needs.job_prepare.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
